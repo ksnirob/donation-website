@@ -94,23 +94,14 @@ export default function HeroSlider() {
               priority={index === 0}
             />
             {/* Enhanced Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-blue-950/80 to-slate-900/60"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-900/75 via-blue-950/60 to-slate-900/40"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
           </div>
 
           {/* Content */}
           <div className="relative h-full flex items-center">
             <div className="w-full max-w-[90%] mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-3xl">
-                {/* Decorative Line */}
-                <div
-                  className={`w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mb-6 transition-all duration-700 delay-100 ${
-                    index === currentSlide
-                      ? 'translate-x-0 opacity-100'
-                      : '-translate-x-10 opacity-0'
-                  }`}
-                ></div>
-
                 {/* Subtitle */}
                 <div
                   className={`inline-block mb-6 transition-all duration-700 delay-300 ${
@@ -119,7 +110,7 @@ export default function HeroSlider() {
                       : 'translate-y-10 opacity-0'
                   }`}
                 >
-                  <span className="px-5 py-2.5 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 backdrop-blur-md text-blue-200 rounded-full text-sm font-bold tracking-wide shadow-lg">
+                  <span className="px-5 py-2.5 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 backdrop-blur-md text-blue-200 rounded-full text-sm font-bold tracking-wide">
                     ✨ {slide.subtitle}
                   </span>
                 </div>
@@ -226,19 +217,6 @@ export default function HeroSlider() {
         ))}
       </div>
 
-      {/* Animated Progress Bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-slate-900/50 via-blue-950/50 to-slate-900/50 backdrop-blur-sm z-10">
-        <div
-          className="h-full bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-500 shadow-lg shadow-blue-500/50 transition-all duration-300 ease-linear relative overflow-hidden"
-          style={{
-            width: isAutoPlaying ? '100%' : '0%',
-            transition: isAutoPlaying ? 'width 5s linear' : 'none',
-          }}
-        >
-          {/* Shine Effect */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
-        </div>
-      </div>
     </div>
   );
 }

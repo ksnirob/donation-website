@@ -74,15 +74,26 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start space-x-3 text-slate-300">
                 <MapPin className="w-5 h-5 text-blue-300 flex-shrink-0 mt-0.5" />
-                <span className="text-sm">Jamia Islamia Madrasa, Local Area, District, Country</span>
+                <span className="text-sm">Notun Bazar, Companiganj, Noakhali</span>
               </li>
-              <li className="flex items-center space-x-3 text-slate-300">
-                <Phone className="w-5 h-5 text-blue-300 flex-shrink-0" />
-                <span className="text-sm">+123 456 7890</span>
+              <li className="flex flex-col space-y-2">
+                <div className="flex items-center space-x-3 text-slate-300">
+                  <Phone className="w-5 h-5 text-blue-300 flex-shrink-0" />
+                  <a href="tel:+8801833497791" className="text-sm hover:text-blue-300 transition-colors">
+                    +880 1833 497791
+                  </a>
+                </div>
+                <div className="flex items-center space-x-3 text-slate-300 ml-8">
+                  <a href="tel:+8801711815942" className="text-sm hover:text-blue-300 transition-colors">
+                    +880 1711 815942
+                  </a>
+                </div>
               </li>
               <li className="flex items-center space-x-3 text-slate-300">
                 <Mail className="w-5 h-5 text-blue-300 flex-shrink-0" />
-                <span className="text-sm">info@jamiaislamia.org</span>
+                <a href="mailto:info@jamiaislamia.org" className="text-sm hover:text-blue-300 transition-colors">
+                  info@jamiaislamia.org
+                </a>
               </li>
             </ul>
           </div>
@@ -108,7 +119,15 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-slate-400 text-sm text-center md:text-left">
               © {currentYear} Jamia Islamia. All rights reserved. Built with{' '}
-              <Heart className="inline w-4 h-4 text-red-500" /> for education.
+              <Heart className="inline w-4 h-4 text-red-500" /> for education. Developed by{' '}
+              <a 
+                href="https://ksnirob.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-blue-400 hover:text-blue-300 transition-colors font-semibold"
+              >
+                Khaled Saifullah
+              </a>
             </p>
             <div className="flex space-x-6 text-sm text-slate-400">
               <a href="#" className="hover:text-blue-300 transition-colors">Privacy Policy</a>
