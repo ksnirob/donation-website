@@ -15,6 +15,15 @@ export const metadata: Metadata = {
   title: "Jamia Islamia - Nurturing Faith, Building Future",
   description: "A dedicated Islamic educational institution committed to providing quality education and spiritual guidance to students. Support our mission through your generous donations.",
   keywords: "Islamic education, Madrasa, Religious education, Quran learning, Islamic studies, Donation",
+  icons: {
+    icon: [
+      { url: '/images/logo.png', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [
+      { url: '/images/logo.png', type: 'image/png' },
+    ],
+  },
 };
 
 export default function RootLayout({

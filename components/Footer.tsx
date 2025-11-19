@@ -91,8 +91,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center space-x-3 text-slate-300">
                 <Mail className="w-5 h-5 text-blue-300 flex-shrink-0" />
-                <a href="mailto:info@jamiaislamia.org" className="text-sm hover:text-blue-300 transition-colors">
-                  info@jamiaislamia.org
+                <a href="mailto:jamiaislamia@gmail.com" className="text-sm hover:text-blue-300 transition-colors">
+                  jamiaislamia@gmail.com
                 </a>
               </li>
             </ul>

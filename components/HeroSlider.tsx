@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Heart, BookOpen } from 'lucide-react';
 
 const slides = [
   {
-    image: '/images/mosque-interior.jpg',
+    image: '/images/students-group-1.jpg',
     title: 'Welcome to Jamia Islamia',
     subtitle: 'Nurturing Faith, Building Future',
     description: 'Quality Islamic education with modern teaching methods',
@@ -15,7 +15,7 @@ const slides = [
     link: '/about',
   },
   {
-    image: '/images/classroom-learning.jpg',
+    image: '/images/students-learning-1.jpg',
     title: 'Excellence in Education',
     subtitle: '15+ Years of Dedication',
     description: 'Empowering students with knowledge and moral values',
@@ -23,7 +23,7 @@ const slides = [
     link: '/about',
   },
   {
-    image: '/images/students-with-teacher-1.jpg',
+    image: '/images/community-event-1.jpg',
     title: 'Support Our Mission',
     subtitle: 'Make a Difference Today',
     description: 'Your donation helps provide quality education to deserving students',

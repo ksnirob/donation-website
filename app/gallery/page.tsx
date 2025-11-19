@@ -1,10 +1,65 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 
 const galleryImages = [
+  {
+    src: '/images/students-group-1.jpg',
+    title: 'Students Group Photo',
+    category: 'Community',
+  },
+  {
+    src: '/images/students-group-2.jpg',
+    title: 'Student Gathering',
+    category: 'Community',
+  },
+  {
+    src: '/images/students-group-3.jpg',
+    title: 'Group of Students',
+    category: 'Community',
+  },
+  {
+    src: '/images/students-activity-1.jpg',
+    title: 'Student Activities',
+    category: 'Events',
+  },
+  {
+    src: '/images/students-activity-2.jpg',
+    title: 'Campus Activities',
+    category: 'Events',
+  },
+  {
+    src: '/images/students-activity-3.jpg',
+    title: 'Student Engagement',
+    category: 'Events',
+  },
+  {
+    src: '/images/students-learning-1.jpg',
+    title: 'Learning Session',
+    category: 'Education',
+  },
+  {
+    src: '/images/students-learning-2.jpg',
+    title: 'Educational Activities',
+    category: 'Education',
+  },
+  {
+    src: '/images/campus-life-1.jpg',
+    title: 'Campus Life',
+    category: 'Campus',
+  },
+  {
+    src: '/images/campus-life-2.jpg',
+    title: 'Daily Campus Life',
+    category: 'Campus',
+  },
+  {
+    src: '/images/community-event-1.jpg',
+    title: 'Community Event',
+    category: 'Events',
+  },
   {
     src: '/images/mosque-interior.jpg',
     title: 'Beautiful Mosque Interior',
@@ -72,17 +127,17 @@ export default function GalleryPage() {
     setLightboxOpen(true);
   };
 
-  const closeLightbox = () => {
+  const closeLightbox = useCallback(() => {
     setLightboxOpen(false);
-  };
+  }, []);
 
-  const nextImage = () => {
+  const nextImage = useCallback(() => {
     setSelectedImageIndex((prev) => (prev + 1) % filteredImages.length);
-  };
+  }, [filteredImages.length]);
 
-  const prevImage = () => {
+  const prevImage = useCallback(() => {
     setSelectedImageIndex((prev) => (prev - 1 + filteredImages.length) % filteredImages.length);
-  };
+  }, [filteredImages.length]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -95,7 +150,7 @@ export default function GalleryPage() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxOpen]);
+  }, [lightboxOpen, nextImage, prevImage, closeLightbox]);
 
   return (
     <div className="w-full overflow-x-hidden">
@@ -247,7 +302,7 @@ export default function GalleryPage() {
               Want to Visit Us?
             </h2>
             <p className="text-xl text-blue-100 leading-relaxed">
-              Come and see our facilities in person. We'd love to show you around 
+              Come and see our facilities in person. We&apos;d love to show you around 
               and discuss how you can be part of our mission.
             </p>
             <a

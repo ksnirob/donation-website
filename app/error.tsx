@@ -31,7 +31,7 @@ export default function Error({
             Oops! Something went wrong
           </h1>
           <p className="text-lg text-slate-600 max-w-lg mx-auto">
-            We encountered an unexpected error. Don't worry, you can try refreshing the page or go back home.
+            We encountered an unexpected error. Don&apos;t worry, you can try refreshing the page or go back home.
           </p>
         </div>
 

@@ -21,9 +21,9 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: 'Email Us',
-      content: 'info@jamiaislamia.org',
+      content: 'jamiaislamia@gmail.com',
       color: 'from-teal-500 to-emerald-500',
-      link1: 'mailto:info@jamiaislamia.org',
+      link1: 'mailto:jamiaislamia@gmail.com',
     },
     {
       icon: Clock,
@@ -49,7 +49,7 @@ export default function ContactPage() {
               تواصل معنا - نحن هنا لمساعدتك
             </p>
             <p className="text-xl text-blue-50 leading-relaxed max-w-3xl mx-auto">
-              Have questions or want to support our mission? We'd love to hear from you.
+              Have questions or want to support our mission? We&apos;d love to hear from you.
             </p>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function ContactPage() {
 
                   <div className="bg-gradient-to-r from-blue-900 to-blue-950 p-6 rounded-2xl text-white">
                     <p className="text-center text-lg font-semibold mb-4">
-                      "The best charity is that given in Ramadan." - Prophet Muhammad (ﷺ)
+                      &quot;The best charity is that given in Ramadan.&quot; - Prophet Muhammad (ﷺ)
                     </p>
                     <p className="text-center text-blue-200 text-sm">
                       Every donation is a sadaqah jariyah (ongoing charity) that benefits you even after this life.

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { Menu, X, Heart } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -37,12 +38,18 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-900 to-blue-950 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-              <span className="text-white font-bold text-2xl">JI</span>
+            <div className="relative w-12 h-12 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 overflow-hidden">
+              <Image
+                src="/images/logo.png"
+                alt="Jamia Islamia Logo"
+                fill
+                className="object-contain p-1"
+                priority
+              />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-heading font-bold text-slate-900">
-                Jamia Islamia
+              <span className="text-[0.9rem] md:text-xl font-heading font-bold text-slate-900">
+                Jamia Islamia Madrasha
               </span>
               <span className="text-xs text-slate-600 font-medium">
                 Islamic Education Center
