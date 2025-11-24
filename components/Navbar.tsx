@@ -5,18 +5,20 @@ import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { Menu, X, Heart } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { useLanguage } from '@/context/LanguageContext';
 
 const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'About Us', path: '/about' },
-  { name: 'Gallery', path: '/gallery' },
-  { name: 'Contact', path: '/contact' },
+  { key: 'home', label: { en: 'Home', bn: 'হোম' }, path: '/' },
+  { key: 'about', label: { en: 'About Us', bn: 'আমাদের সম্পর্কে' }, path: '/about' },
+  { key: 'gallery', label: { en: 'Gallery', bn: 'গ্যালারী' }, path: '/gallery' },
+  { key: 'contact', label: { en: 'Contact', bn: 'যোগাযোগ' }, path: '/contact' },
 ];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { language, setLanguage } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,10 +51,10 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="text-[0.9rem] md:text-xl font-heading font-bold text-slate-900">
-                Jamia Islamia Madrasha
+                {language === 'bn' ? 'জামিয়া ইসলামিয়া মাদ্রাসা' : 'Jamia Islamia Madrasha'}
               </span>
               <span className="text-xs text-slate-600 font-medium">
-                Islamic Education Center
+                {language === 'bn' ? 'ইসলামী শিক্ষা কেন্দ্র' : 'Islamic Education Center'}
               </span>
             </div>
           </Link>
@@ -66,23 +68,42 @@ export default function Navbar() {
                   href={link.path}
                   className={`relative px-4 py-2 font-bold text-[15px] transition-all duration-300 group ${
                     pathname === link.path
-                      ? 'text-blue-900'
-                      : 'text-slate-700 hover:text-blue-900'
+                      ? 'text-[#00592f]'
+                      : 'text-slate-700 hover:text-[#008e48]'
                   }`}
                 >
-                  {link.name}
-                  <span className={`absolute -bottom-1 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-900 to-blue-950 rounded-full transform origin-left transition-transform duration-300 ${
-                    pathname === link.path ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}></span>
+                  {link.label[language]}
+                  <span
+                    className={`absolute -bottom-1 left-0 right-0 h-[3px] bg-gradient-to-r from-[#008e48] to-[#00592f] rounded-full transform origin-left transition-transform duration-300 ${
+                      pathname === link.path ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                    }`}
+                  ></span>
                 </Link>
               ))}
             </div>
+            <div className="flex items-center space-x-3">
+              <div className="inline-flex items-center bg-white border border-[#d6f5e3] rounded-full p-1">
+                {(['en', 'bn'] as const).map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => setLanguage(option)}
+                    className={`px-3 py-1 text-xs font-semibold rounded-full transition-all ${
+                      language === option
+                        ? 'bg-gradient-to-r from-[#008e48] to-[#00592f] text-white shadow'
+                        : 'text-slate-700 hover:text-[#008e48]'
+                    }`}
+                  >
+                    {option.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
             <Link
               href="/contact"
-              className="px-6 py-3 bg-gradient-to-r from-blue-900 to-blue-950 text-white rounded-xl font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center space-x-2"
+              className="px-6 py-3 bg-gradient-to-r from-[#008e48] to-[#00592f] text-white rounded-xl font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center space-x-2"
             >
               <Heart className="w-4 h-4" />
-              <span>Support Us</span>
+              <span>{language === 'bn' ? 'আমাদের সহায়তা করুন' : 'Support Us'}</span>
             </Link>
           </div>
 
@@ -101,7 +122,22 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 glass rounded-xl p-4 animate-slide-down">
+          <div className="md:hidden mt-4 glass rounded-xl p-4 animate-slide-down space-y-4">
+            <div className="inline-flex items-center bg-white/80 border border-[#d6f5e3] rounded-full p-1 w-full justify-center">
+              {(['en', 'bn'] as const).map((option) => (
+                <button
+                  key={option}
+                  onClick={() => setLanguage(option)}
+                  className={`px-4 py-1 text-sm font-semibold rounded-full transition-all ${
+                    language === option
+                      ? 'bg-gradient-to-r from-[#008e48] to-[#00592f] text-white shadow'
+                      : 'text-slate-700 hover:text-[#008e48]'
+                  }`}
+                >
+                  {option.toUpperCase()}
+                </button>
+              ))}
+            </div>
             <div className="flex flex-col space-y-2">
               {navLinks.map((link) => (
                 <Link
@@ -110,20 +146,20 @@ export default function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`px-4 py-3 rounded-lg font-semibold transition-all duration-300 ${
                     pathname === link.path
-                      ? 'bg-gradient-to-r from-blue-900 to-blue-950 text-white shadow-lg'
-                      : 'text-slate-700 hover:bg-blue-50'
+                      ? 'bg-gradient-to-r from-[#008e48] to-[#00592f] text-white shadow-lg'
+                      : 'text-slate-700 hover:bg-emerald-50'
                   }`}
                 >
-                  {link.name}
+                  {link.label[language]}
                 </Link>
               ))}
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="px-4 py-3 bg-gradient-to-r from-blue-900 to-blue-950 text-white rounded-lg font-bold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center space-x-2"
+                className="px-4 py-3 bg-gradient-to-r from-[#008e48] to-[#00592f] text-white rounded-lg font-bold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center space-x-2"
               >
                 <Heart className="w-4 h-4" />
-                <span>Support Us</span>
+                <span>{language === 'bn' ? 'আমাদের সহায়তা করুন' : 'Support Us'}</span>
               </Link>
             </div>
           </div>
